@@ -34,5 +34,5 @@ Entretanto após receber diversos pedidos de análise cientométríca das mais v
 
 [Link do Repostório de Pesquisa](http://repositorio.unifesp.br/handle/11600/57106)
 
-[Download da Dissertação Mestrado](http://repositorio.unifesp.br/bitstream/handle/11600/57106/Dissertacao_Richard%20William%20Valdivia.pdf?sequence=1&isAllowed=y)
+[Download da Dissertação Mestrado](https://repositorio.unifesp.br/server/api/core/bitstreams/0b3b291a-d946-407f-9f9d-49e9929b4299/content)
 
