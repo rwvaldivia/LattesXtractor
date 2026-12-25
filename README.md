@@ -1,38 +1,86 @@
-# LattesXtractor - Proposta da Ferramenta e Histórico
-LattesXtractor is a powerfull tool to collect and organize data from Plataforma Lattes. Plataforma Lattes is a database of brazilian researches.
+# LattesXtractor
 
-LattesXtractor é resultado de um projeto de pesquisa de Mestrado Profissional realizado em 2019. Seu objetivo é ter uma ferramenta capaz de obter dados da Plataforma Lattes de forma estruturada e assim realizar qualquer tipo de análise cientométrica. 
+**A Java tool that turns Lattes Platform curricula into researcher collaboration networks and structured data for scientometric analysis.**
 
-Porém o LattesXtractor não funciona como uma ferramenta "all in one". A proposta era tirar proveito de outro motor de software que fosse capaz de realizar o Crawling de informações na Plataforma Lattes e então concentrar os esforços na Análise Quantitiva e/ou Qualitativa dos dados através do processamento da informação
+The [Lattes Platform](https://lattes.cnpq.br/) is the curriculum database of researchers maintained by CNPq, Brazil's National Council for Scientific and Technological Development. It holds a rich record of scientific output, but that information is not ready for network or institution-level analysis. LattesXtractor was built to close this gap.
 
-<p align="center">
-<img src="https://github.com/rwvaldivia/LattesXtractor/blob/master/LAttesXtractor.png">
-</p>
+This project is the technological product of the Professional Master's dissertation *"Solução tecnológica para produção e análise de uma rede de colaboração a partir de dados da Plataforma Lattes"* (A technological solution for building and analyzing a collaboration network from Lattes Platform data), Federal University of São Paulo (UNIFESP), 2019.
 
-Foi realizado um enorme esforço para delimitar as regras de análise de dados e encontrar uma ferramenta que fosse capaz de obter os dados. A escolha do motor de harvesting de dados foi do ScriptLattes. Essa ferramenta foi projetada para realizar um enorme esforço computacional para ir, de forma eletrônica, até o site Web da Plataforma Lattes e baixar os curriculos lattes disponíveis através de uma parametrização em um arquivo de configurações.
+## How it works
 
-<p align="center">
-<img src="https://github.com/rwvaldivia/LattesXtractor/blob/master/InteroperabilidadeLattesXtractor-ScriptLattes.png">
-</p>
+LattesXtractor is not an all-in-one crawler. It builds on [scriptLattes](http://scriptlattes.sourceforge.net/), which harvests the curricula, and focuses on processing and analyzing the data.
 
-Porém o ScriptLattes, uma vez que coleta as informações, apresenta os dados tabulados que atende a uma demanda das inúmeras analises cientométricas possíveis. A proposta do LattesXtractor é atender a qualquer tipo de análise, uma vez que ao invés de gerar uma saída única e estática, permite ao programador, através de sua imaginação, realizar qualquer outra análise.
+![Interoperability between scriptLattes and LattesXtractor](InteroperabilidadeLattesXtractor-ScriptLattes.png)
 
-Para que isso fosse possível, eu trabalhei em 2013-2014 na tradução do resultado do ScriptLattes para que houvesse um output dos dados em formato XML, e solicitei Prof. Dr. Jesus Mena (autor da ferramenta) em um Congresso de Bibliometria e Cientometria realizado em Gramado que essa nova feature fosse incluida no código fonte do ScriptLattes. Nesse período a contribuição para a ferramenta teve carater meramente de contribuição para melhoria do ScriptLattes. 
+1. **Harvest:** scriptLattes downloads the curricula listed in its configuration file and saves them as XML (`database.xml`).
+2. **Load:** LattesXtractor parses that XML into Java objects in memory.
+3. **Analyze:** researchers are linked according to the joint publications recorded in their curricula.
+4. **Export:** the collaboration network is saved as a `.gexf` file, ready to explore in [Gephi](https://gephi.org/).
 
-Entretanto após receber diversos pedidos de análise cientométríca das mais variadas fontes, notei uma oportunidade de construir uma ferramenta que atendesse essa demanda. Tirando proveito do XML incluido nos fontes do ScriptLattes, ingresei no curso de Mestrado Profissional da Universidade Federal de São Paulo - UNIFESP apresentando como projeto de pesquisa a construção dessa ferramenta. Como resultado, na pesquisa, além da construção da ferramenta, foi realizado um estudo de caso de Análise de Rede de Pesquisadores baseado nas informações da Plataforma Lattes com um resultado visual baseado em grafos.
+Instead of producing a single static report, LattesXtractor exposes the data through a simple programming interface, so developers can create their own analyses, statistics, visualizations and export formats.
 
-<p align="center">
-<img src="https://github.com/rwvaldivia/LattesXtractor/blob/master/AnaliseDeRede01.png">
-</p>
+## Features
 
-<p align="center">
-<img src="https://github.com/rwvaldivia/LattesXtractor/blob/master/AnaliseDeRede02.png">
-</p>
+- Graphical interface to load the scriptLattes XML file
+- Researcher list and visualization
+- Collaboration network export to Gephi (GEXF)
+- Option to abbreviate researcher names
 
+![LattesXtractor](LAttesXtractor.png)
 
-# Links e Resultados
+## Case study
 
-[Link do Repostório de Pesquisa](http://repositorio.unifesp.br/handle/11600/57106)
+The tool was applied to the thesis advisors of **10 graduate programs** in the CAPES *Medicina III* evaluation area at UNIFESP (**149 researchers**, after removing duplicates).
 
-[Download da Dissertação Mestrado](https://repositorio.unifesp.br/server/api/core/bitstreams/0b3b291a-d946-407f-9f9d-49e9929b4299/content)
+- The largest group (38.26%) collaborated with 2 to 5 other researchers.
+- 10.74% had no co-authorship with anyone in the selected programs.
+- Viewed as a single network, the researchers formed eight communities, showing ties between programs that are not visible when each one is analyzed on its own.
 
+These results can support decision-making in graduate programs, including preparation for CAPES evaluations.
+
+![Network analysis 1](AnaliseDeRede01.png)
+
+![Network analysis 2](AnaliseDeRede02.png)
+
+## Built with
+
+Java 1.7, Apache Ant / NetBeans, XStream, Prefuse, Apache Jena, Apache Lucene and Apache Commons Lang.
+
+## Getting started
+
+1. Run [scriptLattes](http://scriptlattes.sourceforge.net/) for your group of researchers, using a version that produces XML output.
+2. Open this project in NetBeans and update the library paths to the JAR files in `_framework_compilacao/` (the project settings contain absolute paths from the original development machine).
+3. Run the class `br.xtractor.gui.LattesStractorMainGui.LattesXtractorGui`.
+4. Load the XML file and export the network to Gephi.
+
+## Limitations
+
+- Lattes curricula are filled in by the researchers themselves, so records may be incomplete or inaccurate, which affects the results.
+- The tool depends on the output of scriptLattes, and some data may need further cleaning.
+
+## Future work
+
+- A native data extraction engine for the Lattes Platform
+- A relational database to track scientific output over time
+- Web-ready dashboards with researcher and program profiles
+- Tag clouds and text mining of publications to map areas of expertise
+
+## Project history
+
+In 2013–2014 I worked on adding XML output to scriptLattes and proposed the feature to its author, Prof. Dr. Jesús P. Mena-Chalco, at a bibliometrics and scientometrics conference in Gramado, Brazil. After receiving many requests for different kinds of scientometric analysis, I saw the opportunity to build a dedicated tool on top of that XML, which became my Master's research project.
+
+## Academic information
+
+- **Author:** Richard William Valdivia
+- **Program:** Professional Master's in Technology, Management and Eye Health, Escola Paulista de Medicina, UNIFESP
+- **Advisor:** Prof. Dr. Maria Elisabete Salvador Graziosi
+- **Co-advisor:** Prof. Dr. Fábio Luís Falchi de Magalhães
+
+## Links
+
+- [Record in the UNIFESP Institutional Repository](http://repositorio.unifesp.br/handle/11600/57106)
+- [Download the dissertation (PDF, in Portuguese)](https://repositorio.unifesp.br/server/api/core/bitstreams/0b3b291a-d946-407f-9f9d-49e9929b4299/content)
+
+## License
+
+GNU General Public License, version 2 or later, as stated in the source file headers.
