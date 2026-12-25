@@ -94,13 +94,6 @@ Java 1.7, Apache Ant / NetBeans, XStream, Prefuse, Apache Jena, Apache Lucene an
 
 In 2013–2014 I worked on adding XML output to scriptLattes and proposed the feature to its author, Prof. Dr. Jesús P. Mena-Chalco, at a bibliometrics and scientometrics conference in Gramado, Brazil. After receiving many requests for different kinds of scientometric analysis, I saw the opportunity to build a dedicated tool on top of that XML, which became my Master's research project.
 
-## Academic information
-
-- **Author:** Richard William Valdivia
-- **Program:** Professional Master's in Technology, Management and Eye Health, Escola Paulista de Medicina, UNIFESP
-- **Advisor:** Prof. Dr. Maria Elisabete Salvador Graziosi
-- **Co-advisor:** Prof. Dr. Fábio Luís Falchi de Magalhães
-
 ## Links
 
 - [Record in the UNIFESP Institutional Repository](http://repositorio.unifesp.br/handle/11600/57106)
