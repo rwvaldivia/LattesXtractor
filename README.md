@@ -10,12 +10,31 @@ This project is the technological product of the Professional Master's dissertat
 
 LattesXtractor is not an all-in-one crawler. It builds on [scriptLattes](http://scriptlattes.sourceforge.net/), which harvests the curricula, and focuses on processing and analyzing the data.
 
-![Interoperability between scriptLattes and LattesXtractor](InteroperabilidadeLattesXtractor-ScriptLattes.png)
+<p align="center">
+  <img src="InteroperabilidadeLattesXtractor-ScriptLattes.png" alt="Interoperability between scriptLattes and LattesXtractor">
+</p>
 
 1. **Harvest:** scriptLattes downloads the curricula listed in its configuration file and saves them as XML (`database.xml`).
 2. **Load:** LattesXtractor parses that XML into Java objects in memory.
 3. **Analyze:** researchers are linked according to the joint publications recorded in their curricula.
 4. **Export:** the collaboration network is saved as a `.gexf` file, ready to explore in [Gephi](https://gephi.org/).
+
+### Processing flow
+
+```mermaid
+flowchart TB
+    subgraph SL["scriptLattes"]
+        direction LR
+        LP["Lattes<br/>Platform"] --> H["Harvest<br/>curricula"] --> X["database.xml"]
+    end
+    subgraph LX["LattesXtractor (Java)"]
+        direction LR
+        P["Parse XML<br/>(XStream)"] --> O["Researcher<br/>objects"] --> R["Link<br/>co-authors"] --> G["Export<br/>GEXF"]
+        O --> V["Researcher<br/>list"]
+    end
+    SL --> LX
+    LX --> GE["Gephi<br/>network analysis"]
+```
 
 Instead of producing a single static report, LattesXtractor exposes the data through a simple programming interface, so developers can create their own analyses, statistics, visualizations and export formats.
 
@@ -26,7 +45,9 @@ Instead of producing a single static report, LattesXtractor exposes the data thr
 - Collaboration network export to Gephi (GEXF)
 - Option to abbreviate researcher names
 
-![LattesXtractor](LAttesXtractor.png)
+<p align="center">
+  <img src="LAttesXtractor.png" alt="LattesXtractor">
+</p>
 
 ## Case study
 
@@ -38,9 +59,13 @@ The tool was applied to the thesis advisors of **10 graduate programs** in the C
 
 These results can support decision-making in graduate programs, including preparation for CAPES evaluations.
 
-![Network analysis 1](AnaliseDeRede01.png)
+<p align="center">
+  <img src="AnaliseDeRede01.png" width="400" alt="Network analysis 1">
+</p>
 
-![Network analysis 2](AnaliseDeRede02.png)
+<p align="center">
+  <img src="AnaliseDeRede02.png" width="400" alt="Network analysis 2">
+</p>
 
 ## Built with
 
